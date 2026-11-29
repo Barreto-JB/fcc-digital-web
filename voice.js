@@ -3,7 +3,7 @@ const input=document.getElementById('dictation'),parse=document.getElementById('
 const make=(label,id)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.id=id;return b};
 const btn=make('Iniciar ditado','voiceStart'),stop=make('Parar ditado','voiceStop'),test=make('Testar microfone','voiceTest');
 const msg=document.createElement('p');msg.id='voiceStatus';msg.setAttribute('role','status');
-const help=document.createElement('p');help.textContent='Alternativa: clique no campo de texto e pressione Windows + H, ou use o microfone do teclado do iPhone. Use somente dados fictícios nesta versão.';
+const help=document.createElement('p');help.textContent='Alternativa: clique no campo de texto e pressione Windows + H, ou use o microfone do teclado do iPhone. Para informações sigilosas, utilize somente um método de ditado autorizado pela instituição.';
 const meter=document.createElement('meter');meter.min=0;meter.max=1;meter.value=0;meter.hidden=true;meter.style.width='100%';
 parse.before(btn,stop,test,msg,meter,help);stop.disabled=true;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -15,7 +15,7 @@ async function begin(onlyTest){
  if(active)return;
  if(!onlyTest&&!SR){msg.textContent='Este navegador não oferece reconhecimento de voz. Use Chrome ou Windows + H.';return}
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){msg.textContent='A captura requer HTTPS e um navegador compatível.';return}
- if(!onlyTest&&!confirm('Autoriza o reconhecimento de voz para um teste com dados fictícios? O navegador pode enviar áudio ao fornecedor.'))return;
+ if(!onlyTest&&!confirm('O reconhecimento de voz do navegador pode enviar áudio ao fornecedor. Prossiga somente se o uso estiver autorizado pela instituição.'))return;
  active=true;btn.disabled=true;test.disabled=true;stop.disabled=false;const id=++session;msg.textContent='Solicitando acesso ao microfone do navegador…';
  timer=setTimeout(()=>{if(id===session)finish('Sem resposta do microfone em 15 segundos. Verifique o ícone de permissão junto ao endereço e as configurações do Windows.')},15000);
  try{
