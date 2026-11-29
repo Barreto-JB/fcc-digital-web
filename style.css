@@ -19,11 +19,17 @@ button,#preview,#download{display:inline-flex;align-items:center;justify-content
 
 .brand-crest{width:56px;height:56px}.version{display:grid;gap:4px}.version .credits{display:flex;gap:18px;text-align:left}.version .credits div+div{border-left:1px solid #777c6d;padding-left:18px}.version .credits span{font-size:11px;color:#c6c8bd;font-weight:400}.credits strong{display:block;color:#f4f3ec;font-size:13px;font-weight:650}.version>span{color:#c6c8bd;font-weight:400}@media(max-width:720px){.masthead{flex-wrap:wrap;gap:12px}.brand-crest{width:48px;height:48px}.version{max-width:none;width:100%;border-top:1px solid #55594f;padding-top:9px;grid-template-columns:1fr auto;text-align:right}.version small{grid-column:2;grid-row:1}.version .credits{grid-column:1;grid-row:1/3;gap:10px}.version .credits div+div{padding-left:10px}.version .credits span{font-size:10px}.credits strong{font-size:12px}.version>span{grid-column:2;grid-row:2;font-size:10px}}@media(max-width:375px){.version{grid-template-columns:1fr}.version .credits{grid-row:2;grid-column:1;justify-content:space-between}.version small,.version>span{grid-column:1;grid-row:1}.version small{text-align:left}}
 
-/* Fixed, non-interactive watermark; keeps text and input surfaces readable. */
-body{isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("brasao-forca-tatica.svg") center 54% / min(86vw,88vh,1050px) auto no-repeat;opacity:.19}
-section,.template{background:rgba(251,250,247,.76)}
+
+/* Large, saturated full-viewport emblem behind the work area. */
+body{isolation:isolate;background:#eeede8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("brasao-forca-tatica.svg") center 55% / min(98vw,116vh,1320px) auto no-repeat;opacity:.65}
+section,.template{background:rgba(251,250,247,.64)}
+.section-title>div{background:rgba(251,250,247,.90);border-radius:4px;padding:2px 6px}
+label:not(.check){color:#252924;text-shadow:0 0 4px #fff,0 0 7px #fff}
 .voice-panel,.item{background:rgba(244,244,239,.86)}
-input:not([type=checkbox]),textarea,select{background:#fff}
-@media(max-width:720px){body::before{background-size:95vw auto;background-position:center 55%;opacity:.18}section,.template{background:rgba(251,250,247,.73)}}
+input:not([type=checkbox]),textarea,select{background:#fff;text-shadow:none}
+nav{background:rgba(238,237,232,.88);border-radius:6px}
+.intro{background:rgba(238,237,232,.87);border-radius:6px;padding:8px 12px}
+footer{background:rgba(238,237,232,.88)}
+@media(max-width:720px){body::before{background-size:110vw auto;background-position:center 55%;opacity:.60}section,.template{background:rgba(251,250,247,.63)}}
 @media print{body::before{display:none}}
