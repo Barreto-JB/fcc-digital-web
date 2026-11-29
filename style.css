@@ -22,7 +22,7 @@ button,#preview,#download{display:inline-flex;align-items:center;justify-content
 
 /* Large, saturated full-viewport emblem behind the work area. */
 body{isolation:isolate;background:#eeede8}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("brasao-forca-tatica.svg") center 55% / min(98vw,116vh,1320px) auto no-repeat;opacity:.65}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("brasao-forca-tatica-hd.webp") center 55% / min(98vw,116vh,1254px) auto no-repeat;opacity:.65}
 section,.template{background:rgba(251,250,247,.64)}
 .section-title>div{background:rgba(251,250,247,.90);border-radius:4px;padding:2px 6px}
 label:not(.check){color:#252924;text-shadow:0 0 4px #fff,0 0 7px #fff}
