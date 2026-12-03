@@ -30,6 +30,36 @@ jobs:
             test -f "$file"
             cp -- "$file" "$RUNNER_TEMP/fcc-public/"
           done
+      - name: Generate home-screen icons from HD crest
+        run: |
+          set -eu
+          python3 -m pip install --quiet Pillow==11.3.0
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import os
+          target = Path(os.environ["RUNNER_TEMP"]) / "fcc-public"
+          original = Image.open("brasao-forca-tatica-hd.webp").convert("RGBA")
+          assert original.width >= 512 and original.height >= 512
+          original = original.crop(original.getbbox())
+          def icon(size, ratio, background=True):
+              width = round(size * ratio)
+              emblem = original.copy()
+              emblem.thumbnail((width, width), Image.Resampling.LANCZOS)
+              img = Image.new("RGBA", (size, size), (24,27,23,255) if background else (0,0,0,0))
+              img.alpha_composite(emblem, ((size-emblem.width)//2,(size-emblem.height)//2))
+              return img.convert("RGB") if background else img
+          for name, size, ratio, bg in [
+              ("icon-192-v197.png",192,.92,True),
+              ("icon-512-v197.png",512,.92,True),
+              ("icon-maskable-v197.png",512,.78,True),
+              ("apple-touch-icon-v197.png",180,.90,True),
+              ("favicon-v197.png",32,1,False)]:
+              img = icon(size,ratio,bg)
+              img.save(target / name, optimize=True)
+              assert Image.open(target / name).size == (size,size)
+          icon(48,1,False).save(target / "favicon.ico",sizes=[(16,16),(32,32),(48,48)])
+          PY
       - name: Deploy production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -46,7 +76,11 @@ jobs:
           set -eu
           for i in 1 2 3 4 5 6; do
             if curl -fsSL "https://fcc-digital.pages.dev/pdf-core.js?verify=$GITHUB_SHA-$i" -o "$RUNNER_TEMP/live-core.js" && cmp -s pdf-core.js "$RUNNER_TEMP/live-core.js" && curl -fsSL "https://fcc-digital.pages.dev/?verify=$GITHUB_SHA-$i" -o "$RUNNER_TEMP/live-index.html" && cmp -s index.html "$RUNNER_TEMP/live-index.html"; then
-              echo "Production files verified."
+              for file in manifest.json sw.js icon-192-v197.png icon-512-v197.png icon-maskable-v197.png apple-touch-icon-v197.png favicon-v197.png favicon.ico; do
+                curl -fsSL "https://fcc-digital.pages.dev/$file?verify=$GITHUB_SHA-$i" -o "$RUNNER_TEMP/live-icon"
+                cmp "$RUNNER_TEMP/fcc-public/$file" "$RUNNER_TEMP/live-icon"
+              done
+              echo "Production files and icons verified."
               exit 0
             fi
             sleep 10
