@@ -28,10 +28,45 @@ html.fcc-opening,html.fcc-opening body{overflow:hidden;overscroll-behavior:none}
 #fcc-splash .splash-version{font-size:10px;color:#a6ac9f;margin-top:12px}
 @media(max-height:500px){#fcc-splash{grid-template-rows:auto auto 1fr;row-gap:7px;padding:8px 16px}#fcc-splash .splash-crest{width:clamp(65px,23vh,110px);margin-bottom:1px}#fcc-splash .splash-title{font-size:25px}#fcc-splash .splash-center{gap:3px}#fcc-splash .splash-credits{align-self:start;padding:0;gap:2px}#fcc-splash .splash-role{margin-top:3px}#fcc-splash .splash-version{margin-top:4px}#fcc-splash .splash-rule{margin:3px auto}}
 @media(prefers-reduced-motion:reduce){#fcc-splash{transition:none}}
+
+/* Preview only: one electric-blue strike, a localized impact and residual glow. */
+#fcc-splash{overflow:hidden;isolation:isolate}
+#fcc-splash .splash-center{position:relative;--crest-size:clamp(112px,28vh,224px)}
+#fcc-splash .splash-center>*:not(.fcc-lightning-stage){position:relative;z-index:2}
+#fcc-splash .fcc-lightning-stage{position:absolute;z-index:1;pointer-events:none;left:50%;top:0;width:var(--crest-size);height:var(--crest-size);transform:translateX(-50%);overflow:visible}
+#fcc-splash .fcc-bolt{position:absolute;z-index:2;left:50%;top:-65px;width:calc(var(--crest-size)*.85);height:calc(var(--crest-size)*.52 + 65px);transform:translateX(-50%);overflow:visible;opacity:0;filter:drop-shadow(0 0 5px #8be6ff) drop-shadow(0 0 18px #28a9ff)}
+#fcc-splash .fcc-bolt path{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+#fcc-splash .fcc-impact{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,#b8f1ff 0%,#46c7ff99 28%,#198dff55 44%,transparent 71%);opacity:0;transform:scale(.3)}
+#fcc-splash .fcc-shockwave{position:absolute;inset:-2%;border:2px solid #78dfff;border-radius:50%;box-shadow:0 0 16px #36baff,inset 0 0 12px #36baff;opacity:0;transform:scale(.55)}
+#fcc-splash .fcc-sparks{position:absolute;inset:-44%;width:188%;height:188%;opacity:0;transform:scale(.5);overflow:visible;filter:drop-shadow(0 0 5px #47c8ff)}
+#fcc-splash.is-striking .fcc-bolt{animation:fccBolt 1.08s ease-out both}
+#fcc-splash.is-striking .fcc-bolt path{animation:fccTrace .62s cubic-bezier(.36,.02,.7,1) both}
+#fcc-splash.is-striking .fcc-impact{animation:fccImpact 1.62s ease-out both}
+#fcc-splash.is-striking .fcc-shockwave{animation:fccShockwave 1.55s ease-out both}
+#fcc-splash.is-striking .fcc-sparks{animation:fccSparks 1.48s ease-out both}
+#fcc-splash.is-striking .splash-crest{animation:fccCrestCharge 2s ease-out both}
+@keyframes fccBolt{0%,10%{opacity:0}18%{opacity:1}59%{opacity:1}100%{opacity:0}}
+@keyframes fccTrace{0%,12%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes fccImpact{0%,37%{opacity:0;transform:scale(.3)}45%{opacity:.74;transform:scale(.82)}72%{opacity:.22;transform:scale(1.13)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes fccShockwave{0%,39%{opacity:0;transform:scale(.55)}47%{opacity:.84;transform:scale(1.05)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes fccSparks{0%,41%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.32)}}
+@keyframes fccCrestCharge{0%,30%{transform:scale(1);filter:drop-shadow(0 10px 24px #0008)}36%{transform:scale(1.025);filter:drop-shadow(0 0 20px #66d7ff) drop-shadow(0 0 38px #279dff99)}67%{transform:scale(1);filter:drop-shadow(0 0 10px #66d7ff77) drop-shadow(0 10px 24px #0008)}100%{transform:scale(1);filter:drop-shadow(0 10px 24px #0008)}}
+@media(max-height:500px){#fcc-splash .splash-center{--crest-size:clamp(65px,23vh,110px)}}
+@media(prefers-reduced-motion:reduce){#fcc-splash .fcc-lightning-stage{display:none!important}#fcc-splash.is-striking .splash-crest{animation:none!important}}
+
 </style>
 </head><body>
 <button type="button" id="fcc-splash" hidden aria-label="FCC Digital, toque ou pressione Enter para continuar">
   <span class="splash-center">
+    <span class="fcc-lightning-stage" aria-hidden="true">
+      <span class="fcc-impact"></span><span class="fcc-shockwave"></span>
+      <svg class="fcc-sparks" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g stroke="#8be6ff" stroke-width="1.7" stroke-linecap="round"><path d="M37 67l-15-8 M49 42l-9-15 M151 45l12-15 M169 77l17-4 M163 137l14 12 M42 143l-15 12 M105 32l2-18 M99 168l-2 16"/></g></svg>
+      <svg class="fcc-bolt" viewBox="0 0 180 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M109 -10 L84 37 96 53 62 91 80 101 55 145 98 136 78 184 103 179 90 260" stroke="#279dff" stroke-width="8"/>
+        <path pathLength="1" d="M109 -10 L84 37 96 53 62 91 80 101 55 145 98 136 78 184 103 179 90 260" stroke="#d8f8ff" stroke-width="2.8"/>
+        <path pathLength="1" d="M80 101 L112 116 107 135 137 153 M62 91 L38 101 26 124 M78 184 L47 200 38 226" stroke="#76dbff" stroke-width="1.6"/>
+      </svg>
+    </span>
     <img class="splash-crest" src="brasao-forca-tatica-hd.webp" width="224" height="224" fetchpriority="high" alt="Brasão da Força Tática do 7º BPM da PMES">
     <span class="splash-title">FCC DIGITAL</span>
     <span class="splash-subtitle">FORMULÁRIO DE CADEIA DE CUSTÓDIA</span>
@@ -66,6 +101,7 @@ html.fcc-opening,html.fcc-opening body{overflow:hidden;overscroll-behavior:none}
   function start(){
     if(started||closed)return;
     started=true;clearTimeout(loadTimer);
+    splash.classList.add('is-striking');
     fadeTimer=setTimeout(()=>{if(!closed)splash.classList.add('is-leaving');},4000);
     closeTimer=setTimeout(close,4200);
   }
