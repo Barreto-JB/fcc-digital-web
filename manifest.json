@@ -1,1 +1,36 @@
-{"name": "FCC Digital", "short_name": "FCC Digital", "start_url": "./", "display": "standalone", "background_color": "#eeede8", "theme_color": "#282c27"}
+{
+  "name": "FCC Digital",
+  "short_name": "FCC Digital",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eeede8",
+  "theme_color": "#282c27",
+  "id": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "https://fcc-digital.pages.dev/icon-192-v197.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://fcc-digital.pages.dev/icon-512-v197.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://fcc-digital.pages.dev/icon-maskable-v197.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "brasao-forca-tatica-hd.webp",
+      "sizes": "1254x1254",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
