@@ -24,7 +24,9 @@ async function fill(bytes,data){
  const t=(pred,v)=>{const f=find(pred),value=v||'',max=f.getMaxLength();if(max!==undefined&&value.length>max)throw Error('Campo '+norm(f.getName())+': '+value.length+' caracteres; máximo '+max+'. Revise sem omitir informações.');f.setText(value);};
  const c=(n,v)=>{const f=find(s=>s===n);v?f.check():f.uncheck()};
  const suffix=s=>n=>n.endsWith(s);
- const exam=find(suffix('ESPECIFICAR REQUISIÇÃO EXAMES')).getText();
+ // The original template uses CRLF. pdf-lib treats CR and LF separately,
+ // introducing blank lines that clip questions 4 and 5 in the flattened PDF.
+ const exam=find(suffix('ESPECIFICAR REQUISIÇÃO EXAMES')).getText()?.replace(/\r\n?/g,'\n').trim();
  if(data.mode==='drug'&&!exam?.trim())throw Error('Modelo sem texto de exames');
  for(const f of fields){if(f instanceof P.PDFTextField)f.setText('');else if(f instanceof P.PDFCheckBox)f.uncheck()}
  for(const [key,end] of Object.entries({unit:'1 - SUBMETENTE',type:'1 - TIPO',date:'1 - DATA DO ATENDIMENTO',bu:'1 - BU Nº',address:'1 - ENDEREÇO',people:'1 - NOME DO ENVOLVIDO',collector:'CAIXA DE TEXTO 1',time:'2 - HORA COLETA / APREENSÃO',notes:'2 - MAIORES INFORMAÇÕES'}))t(suffix(end),data[key]);
