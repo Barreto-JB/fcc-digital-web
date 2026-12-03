@@ -1,0 +1,55 @@
+name: Deploy FCC Digital to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fcc-digital-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and stage public assets
+        run: |
+          set -eu
+          node --check pdf-core.js
+          node --check app.js
+          node --check sw.js
+          mkdir -p "$RUNNER_TEMP/fcc-public"
+          for file in index.html style.css app.js voice.js natural.js pdf-core.js pdf-lib.min.js sw.js manifest.json modelo.pdf brasao-forca-tatica.svg brasao-forca-tatica-hd.webp brasao-pmes.webp .nojekyll; do
+            test -f "$file"
+            cp -- "$file" "$RUNNER_TEMP/fcc-public/"
+          done
+      - name: Deploy production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -eu
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets."
+            exit 1
+          fi
+          npx --yes wrangler@4.166.0 pages deploy "$RUNNER_TEMP/fcc-public" --project-name=fcc-digital --branch=main
+      - name: Verify production content
+        run: |
+          set -eu
+          for i in 1 2 3 4 5 6; do
+            if curl -fsSL "https://fcc-digital.pages.dev/pdf-core.js?verify=$GITHUB_SHA-$i" -o "$RUNNER_TEMP/live-core.js" && cmp -s pdf-core.js "$RUNNER_TEMP/live-core.js" && curl -fsSL "https://fcc-digital.pages.dev/?verify=$GITHUB_SHA-$i" -o "$RUNNER_TEMP/live-index.html" && cmp -s index.html "$RUNNER_TEMP/live-index.html"; then
+              echo "Production files verified."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Deployment could not be verified against committed files."
+          exit 1
