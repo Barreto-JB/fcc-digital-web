@@ -2,6 +2,9 @@ name: Deploy FCC Digital to Cloudflare Pages
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'preview-inicializacao.html'
+      - '.github/workflows/deploy-cloudflare.yml'
   workflow_dispatch:
 permissions:
   contents: read
