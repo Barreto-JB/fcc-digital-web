@@ -11,22 +11,22 @@
 <link rel="preload" as="image" href="brasao-forca-tatica-hd.webp">
 <style>
 html.fcc-opening,html.fcc-opening body{overflow:hidden;overscroll-behavior:none}
-#fcc-splash{position:fixed;inset:0;z-index:10000;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;align-items:center;width:100%;height:100%;max-width:none;min-height:0;margin:0;border:0;border-radius:0;padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#252a25 0%,#151815 47%,#0c0f0d 100%);color:#f5f4ed;text-align:center;cursor:pointer;opacity:1;transition:opacity .2s ease;font:inherit;line-height:1.35;-webkit-tap-highlight-color:transparent}
+#fcc-splash{position:fixed;inset:0;z-index:10000;display:grid;grid-template-rows:auto auto 1fr;row-gap:clamp(18px,4vh,36px);justify-items:center;align-items:start;width:100%;height:100%;max-width:none;min-height:0;margin:0;border:0;border-radius:0;padding:max(clamp(20px,5vh,48px),env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#252a25 0%,#151815 47%,#0c0f0d 100%);color:#f5f4ed;text-align:center;cursor:pointer;opacity:1;transition:opacity .2s ease;font:inherit;line-height:1.35;-webkit-tap-highlight-color:transparent}
 #fcc-splash[hidden]{display:none!important}
 #fcc-splash:focus-visible{outline:2px solid #b9bca9;outline-offset:-5px}
 #fcc-splash.is-leaving{opacity:0;pointer-events:none}
 #fcc-splash .splash-center,#fcc-splash .splash-credits{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:500px;gap:8px}
-#fcc-splash .splash-center{grid-row:2}
+#fcc-splash .splash-center{grid-row:1}
 #fcc-splash .splash-crest{display:block;width:clamp(112px,28vh,224px);height:auto;max-width:68vw;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 24px #0008);margin:0 auto 10px}
 #fcc-splash .splash-title{font-size:clamp(29px,7vw,46px);line-height:1.1;letter-spacing:.07em;font-weight:780}
 #fcc-splash .splash-subtitle{font-size:clamp(10px,2.7vw,13px);letter-spacing:.11em;font-weight:650;color:#c5c8bb;max-width:32ch}
 #fcc-splash .splash-rule{height:3px;width:48px;border-radius:2px;background:#a93e37;margin:9px auto 4px}
 #fcc-splash .splash-hint{font-size:12px;color:#b5b9ae;font-weight:500;letter-spacing:.015em}
-#fcc-splash .splash-credits{grid-row:3;align-self:end;gap:3px;padding-bottom:clamp(0px,3vh,26px)}
+#fcc-splash .splash-credits{grid-row:2;align-self:start;gap:3px;padding-bottom:0}
 #fcc-splash .splash-role{font-size:10px;letter-spacing:.06em;color:#a6ac9f;margin-top:8px}
 #fcc-splash .splash-name{font-size:15px;font-weight:680;line-height:1.25;color:#eeeee7}
 #fcc-splash .splash-version{font-size:10px;color:#a6ac9f;margin-top:12px}
-@media(max-height:500px){#fcc-splash{grid-template-rows:0fr auto 1fr;row-gap:7px;padding:8px 16px}#fcc-splash .splash-crest{width:clamp(65px,23vh,110px);margin-bottom:1px}#fcc-splash .splash-title{font-size:25px}#fcc-splash .splash-center{gap:3px}#fcc-splash .splash-credits{align-self:center;padding:0;gap:2px}#fcc-splash .splash-role{margin-top:3px}#fcc-splash .splash-version{margin-top:4px}#fcc-splash .splash-rule{margin:3px auto}}
+@media(max-height:500px){#fcc-splash{grid-template-rows:auto auto 1fr;row-gap:7px;padding:8px 16px}#fcc-splash .splash-crest{width:clamp(65px,23vh,110px);margin-bottom:1px}#fcc-splash .splash-title{font-size:25px}#fcc-splash .splash-center{gap:3px}#fcc-splash .splash-credits{align-self:start;padding:0;gap:2px}#fcc-splash .splash-role{margin-top:3px}#fcc-splash .splash-version{margin-top:4px}#fcc-splash .splash-rule{margin:3px auto}}
 @media(prefers-reduced-motion:reduce){#fcc-splash{transition:none}}
 </style>
 </head><body>
@@ -66,8 +66,8 @@ html.fcc-opening,html.fcc-opening body{overflow:hidden;overscroll-behavior:none}
   function start(){
     if(started||closed)return;
     started=true;clearTimeout(loadTimer);
-    fadeTimer=setTimeout(()=>{if(!closed)splash.classList.add('is-leaving');},1800);
-    closeTimer=setTimeout(close,2000);
+    fadeTimer=setTimeout(()=>{if(!closed)splash.classList.add('is-leaving');},4000);
+    closeTimer=setTimeout(close,4200);
   }
   function lockBackground(){
     if(closed)return;
