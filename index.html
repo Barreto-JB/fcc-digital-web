@@ -1,15 +1,131 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#282c27"><link rel="manifest" href="manifest.json?v=9.7"><title>FCC Digital</title>
+<meta name="theme-color" content="#282c27"><link rel="manifest" href="manifest.json?v=9.8"><title>FCC Digital</title>
 <link rel="icon" type="image/svg+xml" href="brasao-forca-tatica.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="https://fcc-digital.pages.dev/favicon-v197.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://fcc-digital.pages.dev/apple-touch-icon-v197.png">
 <meta name="apple-mobile-web-app-title" content="FCC Digital">
-<link rel="stylesheet" href="style.css?v=9.7">
-<script defer src="pdf-lib.min.js"></script><script defer src="pdf-core.js?v=9.7"></script><script defer src="natural.js?v=9.7"></script><script defer src="app.js?v=9.7"></script><script defer src="voice.js?v=9.7"></script>
+<link rel="stylesheet" href="style.css?v=9.8">
+<script defer src="pdf-lib.min.js"></script><script defer src="pdf-core.js?v=9.8"></script><script defer src="natural.js?v=9.8"></script><script defer src="app.js?v=9.8"></script><script defer src="voice.js?v=9.8"></script>
+<link rel="preload" as="image" href="brasao-forca-tatica-hd.webp">
+<style>
+html.fcc-opening,html.fcc-opening body{overflow:hidden;overscroll-behavior:none}
+#fcc-splash{position:fixed;inset:0;z-index:10000;display:grid;grid-template-rows:auto auto 1fr;row-gap:clamp(18px,4vh,36px);justify-items:center;align-items:start;width:100%;height:100%;max-width:none;min-height:0;margin:0;border:0;border-radius:0;padding:max(clamp(20px,5vh,48px),env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 40%,#252a25 0%,#151815 47%,#0c0f0d 100%);color:#f5f4ed;text-align:center;cursor:pointer;opacity:1;transition:opacity .2s ease;font:inherit;line-height:1.35;-webkit-tap-highlight-color:transparent}
+#fcc-splash[hidden]{display:none!important}
+#fcc-splash:focus-visible{outline:2px solid #b9bca9;outline-offset:-5px}
+#fcc-splash.is-leaving{opacity:0;pointer-events:none}
+#fcc-splash .splash-center,#fcc-splash .splash-credits{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:500px;gap:8px}
+#fcc-splash .splash-center{grid-row:1}
+#fcc-splash .splash-crest{display:block;width:clamp(112px,28vh,224px);height:auto;max-width:68vw;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 24px #0008);margin:0 auto 10px}
+#fcc-splash .splash-title{font-size:clamp(29px,7vw,46px);line-height:1.1;letter-spacing:.07em;font-weight:780}
+#fcc-splash .splash-subtitle{font-size:clamp(10px,2.7vw,13px);letter-spacing:.11em;font-weight:650;color:#c5c8bb;max-width:32ch}
+#fcc-splash .splash-rule{height:3px;width:48px;border-radius:2px;background:#a93e37;margin:9px auto 4px}
+#fcc-splash .splash-hint{font-size:12px;color:#b5b9ae;font-weight:500;letter-spacing:.015em}
+#fcc-splash .splash-credits{grid-row:2;align-self:start;gap:3px;padding-bottom:0}
+#fcc-splash .splash-role{font-size:10px;letter-spacing:.06em;color:#a6ac9f;margin-top:8px}
+#fcc-splash .splash-name{font-size:15px;font-weight:680;line-height:1.25;color:#eeeee7}
+#fcc-splash .splash-version{font-size:10px;color:#a6ac9f;margin-top:12px}
+@media(max-height:500px){#fcc-splash{grid-template-rows:auto auto 1fr;row-gap:7px;padding:8px 16px}#fcc-splash .splash-crest{width:clamp(65px,23vh,110px);margin-bottom:1px}#fcc-splash .splash-title{font-size:25px}#fcc-splash .splash-center{gap:3px}#fcc-splash .splash-credits{align-self:start;padding:0;gap:2px}#fcc-splash .splash-role{margin-top:3px}#fcc-splash .splash-version{margin-top:4px}#fcc-splash .splash-rule{margin:3px auto}}
+@media(prefers-reduced-motion:reduce){#fcc-splash{transition:none}}
+
+/* Startup animation: one electric-blue strike, a localized impact and residual glow. */
+#fcc-splash{overflow:hidden;isolation:isolate}
+#fcc-splash .splash-center{position:relative;--crest-size:clamp(112px,28vh,224px)}
+#fcc-splash .splash-center>*:not(.fcc-lightning-stage){position:relative;z-index:2}
+#fcc-splash .fcc-lightning-stage{position:absolute;z-index:1;pointer-events:none;left:50%;top:0;width:var(--crest-size);height:var(--crest-size);transform:translateX(-50%);overflow:visible}
+#fcc-splash .fcc-bolt{position:absolute;z-index:2;left:50%;top:-65px;width:calc(var(--crest-size)*.85);height:calc(var(--crest-size)*.52 + 65px);transform:translateX(-50%);overflow:visible;opacity:0;filter:drop-shadow(0 0 5px #8be6ff) drop-shadow(0 0 18px #28a9ff)}
+#fcc-splash .fcc-bolt path{stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+#fcc-splash .fcc-impact{position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(circle,#b8f1ff 0%,#46c7ff99 28%,#198dff55 44%,transparent 71%);opacity:0;transform:scale(.3)}
+#fcc-splash .fcc-shockwave{position:absolute;inset:-2%;border:2px solid #78dfff;border-radius:50%;box-shadow:0 0 16px #36baff,inset 0 0 12px #36baff;opacity:0;transform:scale(.55)}
+#fcc-splash .fcc-sparks{position:absolute;inset:-44%;width:188%;height:188%;opacity:0;transform:scale(.5);overflow:visible;filter:drop-shadow(0 0 5px #47c8ff)}
+#fcc-splash.is-striking .fcc-bolt{animation:fccBolt 1.08s ease-out both}
+#fcc-splash.is-striking .fcc-bolt path{animation:fccTrace .62s cubic-bezier(.36,.02,.7,1) both}
+#fcc-splash.is-striking .fcc-impact{animation:fccImpact 1.62s ease-out both}
+#fcc-splash.is-striking .fcc-shockwave{animation:fccShockwave 1.55s ease-out both}
+#fcc-splash.is-striking .fcc-sparks{animation:fccSparks 1.48s ease-out both}
+#fcc-splash.is-striking .splash-crest{animation:fccCrestCharge 2s ease-out both}
+@keyframes fccBolt{0%,10%{opacity:0}18%{opacity:1}59%{opacity:1}100%{opacity:0}}
+@keyframes fccTrace{0%,12%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes fccImpact{0%,37%{opacity:0;transform:scale(.3)}45%{opacity:.74;transform:scale(.82)}72%{opacity:.22;transform:scale(1.13)}100%{opacity:0;transform:scale(1.35)}}
+@keyframes fccShockwave{0%,39%{opacity:0;transform:scale(.55)}47%{opacity:.84;transform:scale(1.05)}100%{opacity:0;transform:scale(1.75)}}
+@keyframes fccSparks{0%,41%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.32)}}
+@keyframes fccCrestCharge{0%,30%{transform:scale(1);filter:drop-shadow(0 10px 24px #0008)}36%{transform:scale(1.025);filter:drop-shadow(0 0 20px #66d7ff) drop-shadow(0 0 38px #279dff99)}67%{transform:scale(1);filter:drop-shadow(0 0 10px #66d7ff77) drop-shadow(0 10px 24px #0008)}100%{transform:scale(1);filter:drop-shadow(0 10px 24px #0008)}}
+@media(max-height:500px){#fcc-splash .splash-center{--crest-size:clamp(65px,23vh,110px)}}
+@media(prefers-reduced-motion:reduce){#fcc-splash .fcc-lightning-stage{display:none!important}#fcc-splash.is-striking .splash-crest{animation:none!important}}
+
+</style>
 </head><body>
-<header class="masthead"><div class="brand"><img class="brand-crest" src="brasao-forca-tatica.svg" width="56" height="56" alt="Recriação do brasão da Força Tática do 7º BPM da PMES"><div><h1>FCC Digital</h1><p>Cadeia de custódia</p></div></div><div class="version"><small>V1.9.7</small><div class="credits"><div><span>Desenvolvimento tecnológico</span><strong>João Barreto</strong></div><div><span>Idealização operacional</span><strong>Sd Corona</strong></div></div><span>Ferramenta não oficial</span></div></header>
+<button type="button" id="fcc-splash" hidden aria-label="FCC Digital, toque ou pressione Enter para continuar">
+  <span class="splash-center">
+    <span class="fcc-lightning-stage" aria-hidden="true">
+      <span class="fcc-impact"></span><span class="fcc-shockwave"></span>
+      <svg class="fcc-sparks" viewBox="0 0 200 200" fill="none" aria-hidden="true"><g stroke="#8be6ff" stroke-width="1.7" stroke-linecap="round"><path d="M37 67l-15-8 M49 42l-9-15 M151 45l12-15 M169 77l17-4 M163 137l14 12 M42 143l-15 12 M105 32l2-18 M99 168l-2 16"/></g></svg>
+      <svg class="fcc-bolt" viewBox="0 0 180 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path pathLength="1" d="M109 -10 L84 37 96 53 62 91 80 101 55 145 98 136 78 184 103 179 90 260" stroke="#279dff" stroke-width="8"/>
+        <path pathLength="1" d="M109 -10 L84 37 96 53 62 91 80 101 55 145 98 136 78 184 103 179 90 260" stroke="#d8f8ff" stroke-width="2.8"/>
+        <path pathLength="1" d="M80 101 L112 116 107 135 137 153 M62 91 L38 101 26 124 M78 184 L47 200 38 226" stroke="#76dbff" stroke-width="1.6"/>
+      </svg>
+    </span>
+    <img class="splash-crest" src="brasao-forca-tatica-hd.webp" width="224" height="224" fetchpriority="high" alt="Brasão da Força Tática do 7º BPM da PMES">
+    <span class="splash-title">FCC DIGITAL</span>
+    <span class="splash-subtitle">FORMULÁRIO DE CADEIA DE CUSTÓDIA</span>
+    <span class="splash-rule" aria-hidden="true"></span>
+    <span class="splash-hint">Toque para continuar</span>
+  </span>
+  <span class="splash-credits">
+    <span class="splash-role">Desenvolvimento tecnológico</span>
+    <span class="splash-name">João Barreto</span>
+    <span class="splash-role">Idealização operacional</span>
+    <span class="splash-name">Sd Corona</span>
+    <span class="splash-version">V1.9.8 · Ferramenta não oficial</span>
+  </span>
+</button>
+<script>
+(function(){
+  'use strict';
+  const splash=document.getElementById('fcc-splash');
+  const crest=splash.querySelector('img');
+  const html=document.documentElement;
+  let closed=false,started=false,fadeTimer,closeTimer,loadTimer;
+  function close(){
+    if(closed)return;
+    closed=true;
+    clearTimeout(loadTimer);clearTimeout(fadeTimer);clearTimeout(closeTimer);
+    splash.remove();
+    html.classList.remove('fcc-opening');
+    document.querySelectorAll('[data-fcc-splash-inert]').forEach(el=>{
+      el.removeAttribute('inert');el.removeAttribute('data-fcc-splash-inert');
+    });
+  }
+  function start(){
+    if(started||closed)return;
+    started=true;clearTimeout(loadTimer);
+    splash.classList.add('is-striking');
+    fadeTimer=setTimeout(()=>{if(!closed)splash.classList.add('is-leaving');},4000);
+    closeTimer=setTimeout(close,4200);
+  }
+  function lockBackground(){
+    if(closed)return;
+    document.querySelectorAll('body > header,body > main').forEach(el=>{
+      if(!el.hasAttribute('inert')){el.setAttribute('inert','');el.setAttribute('data-fcc-splash-inert','');}
+    });
+  }
+  splash.hidden=false;
+  html.classList.add('fcc-opening');
+  splash.addEventListener('click',close,{once:true});
+  splash.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();}});
+  document.addEventListener('DOMContentLoaded',lockBackground,{once:true});
+  crest.addEventListener('error',()=>{
+    if(!crest.dataset.fallback){crest.dataset.fallback='1';crest.src='brasao-forca-tatica.svg';}
+    else start();
+  });
+  crest.addEventListener('load',start,{once:true});
+  if(crest.complete&&crest.naturalWidth)start();
+  else loadTimer=setTimeout(start,700);
+})();
+</script>
+<header class="masthead"><div class="brand"><img class="brand-crest" src="brasao-forca-tatica.svg" width="56" height="56" alt="Recriação do brasão da Força Tática do 7º BPM da PMES"><div><h1>FCC Digital</h1><p>Cadeia de custódia</p></div></div><div class="version"><small>V1.9.8</small><div class="credits"><div><span>Desenvolvimento tecnológico</span><strong>João Barreto</strong></div><div><span>Idealização operacional</span><strong>Sd Corona</strong></div></div><span>Ferramenta não oficial</span></div></header>
 <main><div class="intro"><p class="eyebrow">FORMULÁRIO DE CADEIA DE CUSTÓDIA</p><h2>Nova ocorrência</h2><p>Preencha por voz ou manualmente. Revise as informações antes de exportar o documento original.</p></div>
 <div class="workspace">
 <nav aria-label="Etapas do formulário"><p>ETAPAS</p><a href="#occ"><span>01</span> Ocorrência</a><a href="#dict"><span>02</span> Ditado</a><a href="#data"><span>03</span> Dados gerais</a><a href="#materials"><span>04</span> Materiais</a><a href="#export"><span>05</span> Revisão</a><div class="nav-note">O preenchimento do PDF ocorre no dispositivo.</div></nav>
@@ -20,5 +136,5 @@
 <section id="data"><div class="section-title"><span>03</span><div><h2>Dados gerais</h2><p>Informações da ocorrência e responsável.</p></div></div><div id="general"></div></section>
 <section id="materials"><div class="section-title"><span>04</span><div><h2>Materiais</h2><p>Descrição e identificação de cada envelope.</p></div></div><div id="items"></div><button type="button" id="add">+ Adicionar material</button><label class="check"><input type="checkbox" id="extra"> Incluir página 4 (movimentações em branco)</label></section>
 <section id="export"><div class="section-title"><span>05</span><div><h2>Revisão e exportação</h2><p>Confirme a exatidão dos dados antes de finalizar.</p></div></div><label class="check"><input type="checkbox" id="review" required> Revisei todos os campos e os números dos lacres.</label><div class="export-actions"><button type="submit">Preencher PDF original</button><button type="button" id="reset">Limpar formulário</button></div><p id="status" role="status"></p><a id="preview" hidden target="_blank" rel="noopener">Conferir PDF</a><a id="download" hidden>Salvar PDF preenchido</a><button type="button" id="share" hidden>Compartilhar PDF</button></section>
-</form></div><footer>FCC Digital · V1.9.7 <span>Uso sujeito à autorização institucional. Não substitui a conferência oficial.</span></footer>
+</form></div><footer>FCC Digital · V1.9.8 <span>Uso sujeito à autorização institucional. Não substitui a conferência oficial.</span></footer>
 </main></body></html>
